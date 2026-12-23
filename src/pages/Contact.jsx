@@ -6,7 +6,7 @@ import { submitInquiry } from '../lib/api'
 
 const emptyForm = { name:'',email:'',phone:'',message:'',service:'' }
 const serviceAreas = ['Kurnool','Hyderabad','Bengaluru','Chennai','Vizag','Vijayawada','Nandyal','Kadapa','Anantapur','Guntur']
-const address = 'Priya Homes, Vishnu Township, Auto Nagar, Lanjapeta, Kurnool, AP 518003'
+const address = 'Plot No. 30 & 31, Phase 2, Priya Homes, Vishnu Township, Auto Nagar, Kurnool, AP 518003'
 export default function Contact() {
   const { products, remove, updateQuantity, clear } = useQuote()
   const [form,setForm] = useState(emptyForm)

@@ -56,7 +56,7 @@ app.post('/api/chat', (req, res) => {
       "Yes, we install complete fire safety systems in malls, factories, offices, hospitals, and residential complexes."
   } else if (q.includes('office') || q.includes('location') || q.includes('address')) {
     reply =
-      "Our office is located at: Priya Homes, Vishnu Township, Plot No 30 & 31, Phase 2, Auto Nagar, Guru Raghavendra Nagar, Lanjapeta, Andhra Pradesh 518003."
+      "Our office is located at: Plot No. 30 & 31, Phase 2, Priya Homes, Vishnu Township, Auto Nagar, Kurnool, Andhra Pradesh 518003."
   } else if (q.includes('ceo') || q.includes('owner')) {
     reply =
       "The CEO of Wipro Fire & Safety is Mr. V. Ramanjaneyulu."

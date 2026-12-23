@@ -571,7 +571,7 @@ async def admin_logout(request: Request, response: Response):
 
 COMPANY_CONTEXT = """You assist customers of Wipro Fire & Safety in Kurnool, Andhra Pradesh, India.
 Company phone/WhatsApp: +91 9440363701. Email: wiprofiresafety@gmail.com.
-Office: Priya Homes, Vishnu Township, Auto Nagar, Lanjapeta, Kurnool, AP 518003.
+Office: Plot No. 30 & 31, Phase 2, Priya Homes, Vishnu Township, Auto Nagar, Kurnool, AP 518003.
 Services: fire safety installation, annual maintenance, safety audits, extinguisher refilling and safety training.
 Products: fire extinguishers, fire alarms, hydrants, protective equipment and emergency exit equipment.
 Answer in two or three concise sentences using only this company information. Do not invent stock, prices,
@@ -586,7 +586,7 @@ def company_response(message):
     if any(word in query for word in ["emergency", "fire right now", "on fire", "fire now", "burning"]):
         return "If there is an active fire or immediate danger, move to safety and contact local emergency services. This website assistant is for product and service enquiries and is not an emergency response service."
     if any(word in query for word in ["address", "office", "location", "where"]):
-        return "Our office is at Priya Homes, Vishnu Township, Auto Nagar, Lanjapeta, Kurnool, Andhra Pradesh 518003. Call +91 9440363701 to discuss a site visit or service coverage."
+        return "Our office is at Plot No. 30 & 31, Phase 2, Priya Homes, Vishnu Township, Auto Nagar, Kurnool, Andhra Pradesh 518003. Call +91 9440363701 to discuss a site visit or service coverage."
     if any(word in query for word in ["price", "quote", "cost", "stock", "available", "availability"]):
         return "Our team can confirm pricing, models and availability for your requirements. Add products to your quote shortlist and send an enquiry, or call +91 9440363701."
     if any(word in query for word in ["iso", "certif", "approved", "compliance"]):

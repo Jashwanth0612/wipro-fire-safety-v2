@@ -25,3 +25,12 @@ test('the content security policy allows the inline structured data in index.htm
   const hash = createHash('sha256').update(script).digest('base64')
   assert.ok(readFileSync('vercel.json', 'utf8').includes(`'sha256-${hash}'`), 'update the script-src hash in vercel.json')
 })
+
+test('every place that states the office address uses the official one', () => {
+  const address = 'Plot No. 30 & 31, Phase 2, Priya Homes, Vishnu Township, Auto Nagar'
+  for (const file of ['src/pages/Contact.jsx', 'index.html', 'backend/server.py', 'backend/index.js']) {
+    const text = readFileSync(file, 'utf8')
+    assert.ok(text.includes(address), file)
+    assert.equal(text.split('Priya Homes').length, text.split(address).length, `${file} has another version of the address`)
+  }
+})
