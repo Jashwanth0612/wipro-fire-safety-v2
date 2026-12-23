@@ -82,28 +82,28 @@ export default function Services() {
       <div style={{ position: 'relative', zIndex: 2 }}>
 
         {/* HERO */}
-        <section style={{ padding: '80px 40px 40px', maxWidth: '1100px', margin: 'auto' }}>
+        <section style={{ padding: '80px 40px 40px', maxWidth: '1320px', margin: 'auto' }}>
           <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }}>
             <motion.div initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ delay: 0.2, type: 'spring' }} style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '6px 16px', background: 'rgba(191,73,55,0.15)', border: '1px solid rgba(191,73,55,0.3)', borderRadius: '999px', marginBottom: '24px' }}>
               <Flame size={14} color="#bf4937" />
-              <span style={{ color: '#b84030', fontSize: '12px', fontWeight: 700, letterSpacing: '2px', textTransform: 'uppercase' }}>What We Do</span>
+              <span style={{ color: '#b84030', fontSize: 'var(--fs-xs)', fontWeight: 700, letterSpacing: '2px', textTransform: 'uppercase' }}>What We Do</span>
             </motion.div>
-            <h1 style={{ fontFamily: "'Barlow Condensed', sans-serif", fontSize: 'clamp(40px, 7vw, 80px)', fontWeight: 900, color: '#302820', lineHeight: 1.0, textTransform: 'uppercase', letterSpacing: '-2px', marginBottom: '20px' }}>
+            <h1 style={{ fontFamily: "'Barlow Condensed', sans-serif", fontSize: 'var(--fs-h1)', fontWeight: 900, color: '#302820', lineHeight: 1.0, textTransform: 'uppercase', letterSpacing: '-.025em', marginBottom: '20px' }}>
               Our <span style={{ color: '#b84030' }}>Services</span>
             </h1>
-            <p style={{ color: '#62584f', fontSize: '18px', lineHeight: 1.8, maxWidth: '600px' }}>
+            <p style={{ color: '#62584f', fontSize: 'var(--fs-lg)', lineHeight: 1.8, maxWidth: '600px' }}>
               End-to-end fire safety services for commercial, industrial, and institutional clients. First safety audit is always FREE.
             </p>
           </motion.div>
         </section>
 
         {/* SERVICES LIST */}
-        <section style={{ padding: '20px 40px 60px', maxWidth: '1100px', margin: 'auto' }}>
+        <section style={{ padding: '20px 40px 60px', maxWidth: '1320px', margin: 'auto' }}>
           <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
             {services.map((s, i) => {
               const Icon = s.icon
               return (
-                <motion.div key={i} initial={{ opacity: 0, x: -30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.1 }} whileHover={{ x: 6 }} style={{ background: 'rgba(255,249,240,0.75)', backdropFilter: 'blur(12px)', border: '1px solid #f5ecdf', borderLeft: `4px solid ${s.color}`, borderRadius: '16px', padding: '28px 32px', display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '32px', alignItems: 'center', transition: 'all 0.3s', position: 'relative', overflow: 'hidden' }}>
+                <motion.div key={i} initial={{ opacity: 0, x: -30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.1 }} whileHover={{ x: 6 }} style={{ background: 'rgba(255,249,240,0.75)', backdropFilter: 'blur(12px)', border: '1px solid var(--line)', borderLeft: `4px solid ${s.color}`, borderRadius: '16px', padding: '28px 32px', display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '32px', alignItems: 'center', transition: 'all 0.3s', position: 'relative', overflow: 'hidden' }}>
                   <div style={{ position: 'absolute', top: 0, right: 0, width: '200px', height: '200px', background: `radial-gradient(circle, ${s.color}06 0%, transparent 70%)` }} />
                   <div>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '16px', marginBottom: '16px' }}>
@@ -111,17 +111,17 @@ export default function Services() {
                         <Icon size={24} color={s.color} />
                       </motion.div>
                       <div>
-                        <h3 style={{ color: '#302820', fontSize: '20px', fontWeight: 800, marginBottom: '4px' }}>{s.title}</h3>
-                        {s.tag && <span style={{ padding: '3px 10px', borderRadius: '999px', background: `${s.color}20`, color: s.color, fontSize: '11px', fontWeight: 700 }}>{s.tag}</span>}
+                        <h3 style={{ color: '#302820', fontSize: 'var(--fs-xl)', fontWeight: 800, marginBottom: '4px' }}>{s.title}</h3>
+                        {s.tag && <span style={{ padding: '3px 10px', borderRadius: '999px', background: `${s.color}20`, color: s.color, fontSize: 'var(--fs-xs)', fontWeight: 700 }}>{s.tag}</span>}
                       </div>
                     </div>
-                    <p style={{ color: '#64748b', fontSize: '14px', lineHeight: 1.8 }}>{s.description}</p>
+                    <p style={{ color: '#64748b', fontSize: 'var(--fs-sm)', lineHeight: 1.8 }}>{s.description}</p>
                   </div>
                   <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px' }}>
                     {s.features.map((f, fi) => (
                       <div key={fi} style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
                         <CheckCircle size={14} color={s.color} style={{ flexShrink: 0 }} />
-                        <span style={{ color: '#62584f', fontSize: '13px' }}>{f}</span>
+                        <span style={{ color: '#62584f', fontSize: 'var(--fs-sm)' }}>{f}</span>
                       </div>
                     ))}
                   </div>
@@ -132,26 +132,26 @@ export default function Services() {
         </section>
 
         {/* INDUSTRY SOLUTIONS */}
-        <section style={{ padding: '80px 40px', background: 'rgba(255,249,240,0.5)', backdropFilter: 'blur(10px)', borderTop: '1px solid #f5ecdf' }}>
-          <div style={{ maxWidth: '1100px', margin: 'auto' }}>
+        <section style={{ padding: '80px 40px', background: 'rgba(255,249,240,0.5)', backdropFilter: 'blur(10px)', borderTop: '1px solid var(--line)' }}>
+          <div style={{ maxWidth: '1240px', margin: 'auto' }}>
             <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} style={{ textAlign: 'center', marginBottom: '48px' }}>
               <motion.div initial={{ width: 0 }} whileInView={{ width: '80px' }} viewport={{ once: true }} transition={{ duration: 0.8 }} style={{ height: '3px', background: 'linear-gradient(90deg, #bf4937, #bf4937)', margin: '0 auto 16px' }} />
-              <h2 style={{ fontFamily: "'Barlow Condensed', sans-serif", fontSize: '48px', fontWeight: 900, color: '#302820', textTransform: 'uppercase', letterSpacing: '-1px', margin: '12px 0' }}>
+              <h2 style={{ fontFamily: "'Barlow Condensed', sans-serif", fontSize: 'var(--fs-h2)', fontWeight: 900, color: '#302820', textTransform: 'uppercase', letterSpacing: '-.02em', margin: '12px 0' }}>
                 Solutions By <span style={{ color: '#b84030' }}>Industry</span>
               </h2>
-              <p style={{ color: '#64748b', fontSize: '16px' }}>Tailored fire safety recommendations for your specific sector</p>
+              <p style={{ color: '#64748b', fontSize: 'var(--fs-base)' }}>Tailored fire safety recommendations for your specific sector</p>
             </motion.div>
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '20px' }}>
               {industries.map((ind, i) => {
                 const Icon = ind.icon
                 return (
-                  <motion.div key={i} initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.1 }} whileHover={{ y: -8, borderColor: `${ind.color}40` }} style={{ background: 'rgba(255,249,240,0.8)', backdropFilter: 'blur(8px)', border: '1px solid #f5ecdf', borderRadius: '16px', padding: '28px', transition: 'all 0.3s' }}>
+                  <motion.div key={i} initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.1 }} whileHover={{ y: -8, borderColor: `${ind.color}40` }} style={{ background: 'rgba(255,249,240,0.8)', backdropFilter: 'blur(8px)', border: '1px solid var(--line)', borderRadius: '16px', padding: '28px', transition: 'all 0.3s' }}>
                     <div style={{ width: '48px', height: '48px', borderRadius: '12px', background: `${ind.color}18`, display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: '16px' }}>
                       <Icon size={24} color={ind.color} />
                     </div>
-                    <h3 style={{ color: '#302820', fontWeight: 800, fontSize: '18px', marginBottom: '10px' }}>{ind.name}</h3>
-                    <p style={{ color: '#64748b', fontSize: '13px', lineHeight: 1.7, marginBottom: '16px' }}>{ind.tip}</p>
-                    <Link to="/contact" style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', color: ind.color, fontSize: '13px', fontWeight: 700, textDecoration: 'none' }}>
+                    <h3 style={{ color: '#302820', fontWeight: 800, fontSize: 'var(--fs-xl)', marginBottom: '10px' }}>{ind.name}</h3>
+                    <p style={{ color: '#64748b', fontSize: 'var(--fs-sm)', lineHeight: 1.7, marginBottom: '16px' }}>{ind.tip}</p>
+                    <Link to="/contact" style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', color: ind.color, fontSize: 'var(--fs-sm)', fontWeight: 700, textDecoration: 'none' }}>
                       Get solution <ArrowRight size={14} />
                     </Link>
                   </motion.div>
@@ -163,19 +163,19 @@ export default function Services() {
 
         {/* EMERGENCY CHECKLIST */}
         <section style={{ padding: '80px 40px', background: 'rgba(220,38,38,0.04)', borderTop: '1px solid rgba(220,38,38,0.15)' }}>
-          <div style={{ maxWidth: '1100px', margin: 'auto' }}>
+          <div style={{ maxWidth: '1240px', margin: 'auto' }}>
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '48px', alignItems: 'center' }}>
               <motion.div initial={{ opacity: 0, x: -30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '20px' }}>
-                  <AlertTriangle size={28} color="#ef4444" />
-                  <h2 style={{ fontFamily: "'Barlow Condensed', sans-serif", fontSize: '44px', fontWeight: 900, color: '#302820', textTransform: 'uppercase', letterSpacing: '-1px' }}>
+                  <AlertTriangle size={28} color="#ef4444" style={{ flexShrink: 0 }} />
+                  <h2 style={{ fontFamily: "'Barlow Condensed', sans-serif", fontSize: 'var(--fs-h2)', fontWeight: 900, color: '#302820', textTransform: 'uppercase', letterSpacing: '-.02em' }}>
                     Emergency <span style={{ color: '#62584f' }}>Checklist</span>
                   </h2>
                 </div>
-                <p style={{ color: '#62584f', fontSize: '16px', lineHeight: 1.8, marginBottom: '24px' }}>
+                <p style={{ color: '#62584f', fontSize: 'var(--fs-base)', lineHeight: 1.8, marginBottom: '24px' }}>
                   Print and display this checklist in your facility. Every employee should know these steps.
                 </p>
-                <Link to="/contact" style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '14px 28px', background: 'linear-gradient(135deg, #dc2626, #ef4444)', color: '#302820', fontWeight: 800, textDecoration: 'none', fontSize: '14px', textTransform: 'uppercase', borderRadius: '10px' }}>
+                <Link to="/contact" style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '14px 28px', background: 'linear-gradient(135deg, #dc2626, #ef4444)', color: '#302820', fontWeight: 800, textDecoration: 'none', fontSize: 'var(--fs-sm)', textTransform: 'uppercase', borderRadius: '10px' }}>
                   <Phone size={16} /> Get Training Now
                 </Link>
               </motion.div>
@@ -183,14 +183,14 @@ export default function Services() {
                 <div style={{ background: 'rgba(255,249,240,0.8)', backdropFilter: 'blur(12px)', border: '1px solid rgba(220,38,38,0.3)', borderRadius: '16px', padding: '28px', position: 'relative', overflow: 'hidden' }}>
                   <div style={{ position: 'absolute', top: 0, left: 0, right: 0, height: '3px', background: 'linear-gradient(90deg, #dc2626, #ef4444)' }} />
                   <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '20px' }}>
-                    <span style={{ fontSize: '18px' }}>🚨</span>
-                    <span style={{ color: '#62584f', fontWeight: 800, fontSize: '14px', textTransform: 'uppercase', letterSpacing: '1px' }}>In Case of Fire — Do This</span>
+                    <span style={{ fontSize: 'var(--fs-lg)' }}>🚨</span>
+                    <span style={{ color: '#62584f', fontWeight: 800, fontSize: 'var(--fs-sm)', textTransform: 'uppercase', letterSpacing: '1px' }}>In Case of Fire — Do This</span>
                   </div>
                   <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
                     {emergency.map((item, i) => (
                       <motion.div key={i} initial={{ opacity: 0, x: 20 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.06 }} style={{ display: 'flex', alignItems: 'flex-start', gap: '10px' }}>
-                        <span style={{ width: '20px', height: '20px', borderRadius: '50%', background: 'rgba(239,68,68,0.2)', border: '1px solid rgba(239,68,68,0.4)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '10px', fontWeight: 800, color: '#62584f', flexShrink: 0, marginTop: '1px' }}>{i + 1}</span>
-                        <span style={{ color: '#62584f', fontSize: '13px', lineHeight: 1.6 }}>{item}</span>
+                        <span style={{ width: '24px', height: '24px', borderRadius: '50%', background: 'rgba(239,68,68,0.2)', border: '1px solid rgba(239,68,68,0.4)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 'var(--fs-xs)', fontWeight: 800, color: '#62584f', flexShrink: 0, marginTop: '1px' }}>{i + 1}</span>
+                        <span style={{ color: '#62584f', fontSize: 'var(--fs-sm)', lineHeight: 1.6 }}>{item}</span>
                       </motion.div>
                     ))}
                   </div>
@@ -201,17 +201,17 @@ export default function Services() {
         </section>
 
         {/* CTA */}
-        <section style={{ padding: '80px 40px', textAlign: 'center', borderTop: '1px solid #f5ecdf', position: 'relative' }}>
+        <section style={{ padding: '80px 40px', textAlign: 'center', borderTop: '1px solid var(--line)', position: 'relative' }}>
           <div style={{ position: 'absolute', top: '30px', left: '30px', width: '50px', height: '50px', borderTop: '2px solid rgba(191,73,55,0.3)', borderLeft: '2px solid rgba(191,73,55,0.3)' }} />
           <div style={{ position: 'absolute', bottom: '30px', right: '30px', width: '50px', height: '50px', borderBottom: '2px solid rgba(191,73,55,0.3)', borderRight: '2px solid rgba(191,73,55,0.3)' }} />
           <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
-            <h2 style={{ fontFamily: "'Barlow Condensed', sans-serif", fontSize: '48px', fontWeight: 900, color: '#302820', textTransform: 'uppercase', marginBottom: '12px' }}>
+            <h2 style={{ fontFamily: "'Barlow Condensed', sans-serif", fontSize: 'var(--fs-h2)', fontWeight: 900, color: '#302820', textTransform: 'uppercase', marginBottom: '12px' }}>
               Need a <span style={{ color: '#b84030' }}>Custom Quote?</span>
             </h2>
-            <p style={{ color: '#64748b', marginBottom: '32px', fontSize: '16px' }}>Contact us — our team responds within 24 hours</p>
+            <p style={{ color: '#64748b', marginBottom: '32px', fontSize: 'var(--fs-base)' }}>Contact us — our team responds within 24 hours</p>
             <div style={{ display: 'flex', gap: '16px', justifyContent: 'center', flexWrap: 'wrap' }}>
-              <Link to="/contact" style={{ padding: '14px 36px', background: 'linear-gradient(135deg, #bf4937, #bf4937)', color: '#302820', fontWeight: 800, textDecoration: 'none', fontSize: '14px', textTransform: 'uppercase', letterSpacing: '1px', clipPath: 'polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%)', display: 'inline-block' }}>Get Free Quote</Link>
-              <Link to="/products" style={{ padding: '14px 36px', border: '2px solid #f5ecdf', color: '#62584f', fontWeight: 700, textDecoration: 'none', fontSize: '14px', textTransform: 'uppercase', letterSpacing: '1px', clipPath: 'polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%)', display: 'inline-block' }}>View Products</Link>
+              <Link to="/contact" style={{ padding: '14px 36px', background: 'linear-gradient(135deg, #bf4937, #bf4937)', color: '#302820', fontWeight: 800, textDecoration: 'none', fontSize: 'var(--fs-sm)', textTransform: 'uppercase', letterSpacing: '1px', clipPath: 'polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%)', display: 'inline-block' }}>Get Free Quote</Link>
+              <Link to="/products" style={{ padding: '14px 36px', border: '2px solid #b9a38f', color: '#62584f', fontWeight: 700, textDecoration: 'none', fontSize: 'var(--fs-sm)', textTransform: 'uppercase', letterSpacing: '1px', clipPath: 'polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%)', display: 'inline-block' }}>View Products</Link>
             </div>
           </motion.div>
         </section>

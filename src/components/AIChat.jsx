@@ -55,7 +55,7 @@ function AIChat({ open, onClose }) {
       setMessages(current => [...current, { from: 'bot', text: reply }])
       setAvailability('Company information & enquiries')
     } catch (err) {
-      setMessages(current => [...current, { from: 'bot', text: err.name === 'AbortError' ? 'The response took too long. Please try again, or call +91 80199 18288.' : 'The assistant is temporarily unavailable. Please call +91 80199 18288 or use our contact form.' }])
+      setMessages(current => [...current, { from: 'bot', text: err.name === 'AbortError' ? 'The response took too long. Please try again, or call +91 94403 63701.' : 'The assistant is temporarily unavailable. Please call +91 94403 63701 or use our contact form.' }])
       setAvailability('Currently unavailable — please contact our team')
     } finally {
       clearTimeout(timeout)
@@ -82,12 +82,12 @@ function AIChat({ open, onClose }) {
       <div style={header}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
           <div style={{ position: 'relative' }}>
-            <div style={{ width: '32px', height: '32px', borderRadius: '50%', background: 'rgba(160,135,111,0.2)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '16px' }}>W</div>
+            <div style={{ width: '32px', height: '32px', borderRadius: '50%', background: 'rgba(160,135,111,0.2)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 'var(--fs-base)' }}>W</div>
 
           </div>
           <div>
-            <div style={{ fontWeight: 700, fontSize: '14px' }}>Wipro Website Assistant</div>
-            <div style={{ fontSize: '11px', opacity: 0.8 }}>{availability}</div>
+            <div style={{ fontWeight: 700, fontSize: 'var(--fs-sm)' }}>Wipro Website Assistant</div>
+            <div style={{ fontSize: 'var(--fs-xs)', opacity: 0.8 }}>{availability}</div>
           </div>
         </div>
         <button type="button" aria-label="Close assistant" className="icon-button" style={{ color: '#fffdf9' }} onClick={onClose}>✕</button>
@@ -98,13 +98,13 @@ function AIChat({ open, onClose }) {
         {messages.map((m, i) => (
           <div key={i} style={{ display: 'flex', flexDirection: 'column', alignItems: m.from === 'user' ? 'flex-end' : 'flex-start', gap: '2px' }}>
             {m.from === 'bot' && (
-              <span style={{ fontSize: '10px', color: '#655b51', marginLeft: '4px' }}>Wipro Assistant</span>
+              <span style={{ fontSize: 'var(--fs-xs)', color: '#655b51', marginLeft: '4px' }}>Wipro Assistant</span>
             )}
             <div style={{
               padding: '10px 14px',
               color: m.from === 'user' ? '#fffdf9' : '#302820',
               maxWidth: '85%',
-              fontSize: '13px',
+              fontSize: 'var(--fs-sm)',
               lineHeight: '1.6',
               background: m.from === 'user'
                 ? 'linear-gradient(135deg, #bf4937, #bf4937)'
@@ -119,7 +119,7 @@ function AIChat({ open, onClose }) {
 
         {loading && (
           <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: '2px' }}>
-            <span style={{ fontSize: '10px', color: '#655b51', marginLeft: '4px' }}>Wipro Assistant</span>
+            <span style={{ fontSize: 'var(--fs-xs)', color: '#655b51', marginLeft: '4px' }}>Wipro Assistant</span>
             <div style={{ padding: '12px 16px', background: 'rgba(160,135,111,0.07)', border: '1px solid rgba(160,135,111,0.08)', borderRadius: '16px 16px 16px 4px' }}>
               <div style={{ display: 'flex', gap: '5px', alignItems: 'center' }}>
                 {[0, 1, 2].map(i => (
@@ -145,7 +145,7 @@ function AIChat({ open, onClose }) {
             className="suggestion-chip"
             disabled={loading}
             onClick={() => send(q)}
-            style={{ padding: '5px 10px', borderRadius: 20, background: 'rgba(191,73,55,0.1)', border: '1px solid rgba(191,73,55,0.2)', color: '#b84030', fontSize: '11px', cursor: 'pointer', transition: 'all 0.2s' }}
+            style={{ padding: '5px 10px', borderRadius: 20, background: 'rgba(191,73,55,0.1)', border: '1px solid rgba(191,73,55,0.2)', color: '#b84030', fontSize: 'var(--fs-xs)', cursor: 'pointer', transition: 'all 0.2s' }}
           >
             {q}
           </button>
@@ -159,7 +159,7 @@ function AIChat({ open, onClose }) {
           maxLength={2000}
           aria-label="Message the assistant"
           className="chat-input"
-          style={{ flex: 1, padding: '10px 14px', borderRadius: '12px', border: '1px solid rgba(160,135,111,0.1)', background: 'rgba(160,135,111,0.05)', color: '#302820', fontSize: '13px' }}
+          style={{ flex: 1, padding: '10px 14px', borderRadius: '12px', border: '1px solid rgba(160,135,111,0.1)', background: 'rgba(160,135,111,0.05)', color: '#302820', fontSize: 'var(--fs-base)', minWidth: 0 }}
           placeholder="Type a message..."
           value={input}
           onChange={e => setInput(e.target.value)}
@@ -170,7 +170,7 @@ function AIChat({ open, onClose }) {
           aria-label="Send message"
           onClick={() => send()}
           disabled={loading}
-          style={{ padding: '10px 16px', borderRadius: '12px', border: 'none', background: loading ? 'rgba(191,73,55,0.4)' : 'linear-gradient(135deg, #bf4937, #bf4937)', color: '#fffdf9', cursor: loading ? 'not-allowed' : 'pointer', fontSize: '15px', fontWeight: 700, transition: 'all 0.2s' }}
+          style={{ padding: '10px 16px', borderRadius: '12px', border: 'none', background: loading ? 'rgba(191,73,55,0.4)' : 'linear-gradient(135deg, #bf4937, #bf4937)', color: '#fffdf9', cursor: loading ? 'not-allowed' : 'pointer', fontSize: 'var(--fs-base)', fontWeight: 700, transition: 'all 0.2s' }}
         >
           ➤
         </button>
@@ -188,7 +188,7 @@ const panel = {
   background: 'rgba(255,249,240,0.97)',
   backdropFilter: 'blur(20px)',
   borderRadius: 20,
-  boxShadow: '0 24px 80px rgba(255,249,240,0.8), 0 0 0 1px rgba(191,73,55,0.15)',
+  boxShadow: '0 24px 60px rgba(48,40,32,0.25), 0 0 0 1px rgba(191,73,55,0.15)',
   display: 'flex',
   flexDirection: 'column',
   zIndex: 9999,

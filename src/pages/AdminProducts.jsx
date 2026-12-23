@@ -180,19 +180,19 @@ function AdminProducts() {
       {/* Header */}
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '28px', flexWrap: 'wrap', gap: '16px' }}>
         <div>
-          <h1 style={{ fontSize: '28px', fontWeight: 900, color: '#302820', textTransform: 'uppercase', letterSpacing: '-0.5px' }}>
+          <h1 style={{ fontSize: 'var(--fs-title)', fontWeight: 900, color: '#302820', textTransform: 'uppercase', letterSpacing: '-0.5px' }}>
             Product & <span style={{ color: '#b84030' }}>Stock Manager</span>
           </h1>
-          <p style={{ color: '#64748b', fontSize: '13px', marginTop: '4px' }}>Track inventory, manage products, export reports</p>
+          <p style={{ color: '#64748b', fontSize: 'var(--fs-sm)', marginTop: '4px' }}>Track inventory, manage products, export reports</p>
         </div>
         <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap' }}>
-          <button disabled={!loaded || loading || exporting} onClick={exportToExcel} style={{ display: 'flex', alignItems: 'center', gap: '8px', padding: '10px 20px', background: 'rgba(34,197,94,0.15)', border: '1px solid rgba(34,197,94,0.3)', borderRadius: '10px', color: '#356345', fontWeight: 700, fontSize: '13px', cursor: 'pointer' }}>
+          <button disabled={!loaded || loading || exporting} onClick={exportToExcel} style={{ display: 'flex', alignItems: 'center', gap: '8px', padding: '10px 20px', background: 'rgba(34,197,94,0.15)', border: '1px solid rgba(34,197,94,0.3)', borderRadius: '10px', color: '#356345', fontWeight: 700, fontSize: 'var(--fs-sm)', cursor: 'pointer' }}>
             <Download size={16} /> {exporting ? 'Exporting…' : 'Export Excel'}
           </button>
-          <button disabled={adding || pendingId !== null} onClick={() => setShowForm(!showForm)} style={{ display: 'flex', alignItems: 'center', gap: '8px', padding: '10px 20px', background: 'linear-gradient(135deg, #bf4937, #bf4937)', border: 'none', borderRadius: '10px', color: '#302820', fontWeight: 700, fontSize: '13px', cursor: 'pointer' }}>
+          <button disabled={adding || pendingId !== null} onClick={() => setShowForm(!showForm)} style={{ display: 'flex', alignItems: 'center', gap: '8px', padding: '10px 20px', background: 'linear-gradient(135deg, #bf4937, #bf4937)', border: 'none', borderRadius: '10px', color: '#fff', fontWeight: 700, fontSize: 'var(--fs-sm)', cursor: 'pointer' }}>
             <Plus size={16} /> Add Product
           </button>
-          <button onClick={async () => { try { await closeSession(); navigate('/admin/login') } catch (err) { setError(err.message) } }} style={{ padding: '10px 20px', background: 'rgba(239,68,68,0.15)', border: '1px solid rgba(239,68,68,0.3)', borderRadius: '10px', color: '#62584f', fontWeight: 700, fontSize: '13px', cursor: 'pointer' }}>
+          <button onClick={async () => { try { await closeSession(); navigate('/admin/login') } catch (err) { setError(err.message) } }} style={{ padding: '10px 20px', background: 'rgba(239,68,68,0.15)', border: '1px solid rgba(239,68,68,0.3)', borderRadius: '10px', color: '#62584f', fontWeight: 700, fontSize: 'var(--fs-sm)', cursor: 'pointer' }}>
             Logout
           </button>
         </div>
@@ -214,8 +214,8 @@ function AdminProducts() {
             <div key={i} style={{ background: '#f5ecdf', border: '1px solid #f5ecdf', borderRadius: '12px', padding: '20px' }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
                 <div>
-                  <div style={{ fontSize: '32px', fontWeight: 900, color: s.color }}>{s.value}</div>
-                  <div style={{ color: '#64748b', fontSize: '12px', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.5px', marginTop: '4px' }}>{s.label}</div>
+                  <div style={{ fontSize: 'var(--fs-title)', fontWeight: 900, color: s.color }}>{s.value}</div>
+                  <div style={{ color: '#64748b', fontSize: 'var(--fs-xs)', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.5px', marginTop: '4px' }}>{s.label}</div>
                 </div>
                 <div style={{ width: '40px', height: '40px', borderRadius: '10px', background: `${s.color}18`, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                   <Icon size={20} color={s.color} />
@@ -234,7 +234,7 @@ function AdminProducts() {
       {showForm && (
         <div style={{ background: '#f5ecdf', border: '1px solid rgba(191,73,55,0.3)', borderRadius: '16px', padding: '28px', marginBottom: '24px', position: 'relative', overflow: 'hidden' }}>
           <div style={{ position: 'absolute', top: 0, left: 0, right: 0, height: '3px', background: 'linear-gradient(90deg, #bf4937, #bf4937)' }} />
-          <h3 style={{ color: '#302820', fontWeight: 800, fontSize: '18px', marginBottom: '20px', textTransform: 'uppercase' }}>Add New Product</h3>
+          <h3 style={{ color: '#302820', fontWeight: 800, fontSize: 'var(--fs-lg)', marginBottom: '20px', textTransform: 'uppercase' }}>Add New Product</h3>
           <form onSubmit={add} aria-busy={adding}><fieldset disabled={adding} style={{ border: 0, padding: 0, margin: 0 }}><legend className="sr-only">New inventory product</legend>
             <label style={{ display: 'block', marginBottom: '14px' }}>Original catalogue product (optional)<select value={form.slug} onChange={event => {
               const slug = event.target.value
@@ -264,10 +264,10 @@ function AdminProducts() {
             <textarea aria-label="Product description" placeholder="Product Description" value={form.description} onChange={e => setForm({ ...form, description: e.target.value })} required rows={3} style={{ ...inputStyle, width: '100%', resize: 'vertical', fontFamily: 'inherit', marginBottom: '16px' }} />
 
             <div style={{ display: 'flex', gap: '12px' }}>
-              <button type="submit" disabled={adding} style={{ padding: '12px 28px', background: 'linear-gradient(135deg, #bf4937, #bf4937)', border: 'none', borderRadius: '10px', color: '#302820', fontWeight: 800, fontSize: '14px', cursor: 'pointer', textTransform: 'uppercase' }}>
+              <button type="submit" disabled={adding} style={{ padding: '12px 28px', background: 'linear-gradient(135deg, #bf4937, #bf4937)', border: 'none', borderRadius: '10px', color: '#fff', fontWeight: 800, fontSize: 'var(--fs-sm)', cursor: 'pointer', textTransform: 'uppercase' }}>
                 {adding ? 'Adding...' : 'Add Product'}
               </button>
-              <button type="button" onClick={() => setShowForm(false)} style={{ padding: '12px 28px', background: 'transparent', border: '1px solid #f5ecdf', borderRadius: '10px', color: '#62584f', fontWeight: 700, fontSize: '14px', cursor: 'pointer' }}>
+              <button type="button" onClick={() => setShowForm(false)} style={{ padding: '12px 28px', background: 'transparent', border: '1px solid #f5ecdf', borderRadius: '10px', color: '#62584f', fontWeight: 700, fontSize: 'var(--fs-sm)', cursor: 'pointer' }}>
                 Cancel
               </button>
             </div>
@@ -288,7 +288,7 @@ const inputStyle = {
   border: '1px solid #f5ecdf',
   background: 'rgba(160,135,111,0.03)',
   color: '#302820',
-  fontSize: '14px',
+  fontSize: 'var(--fs-sm)',
   outline: 'none',
   width: '100%'
 }

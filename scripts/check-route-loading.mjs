@@ -152,6 +152,20 @@ try {
     assert.match((await download).suggestedFilename(),/Wipro_Stock_Report_.*\.xlsx/)
     assert.equal(await page.locator('script[src*=cdnjs]').count(),0)
   })
+  await check('header stays at the top of the screen on long pages', async page => {
+    await page.goto(origin + '/')
+    await page.locator('[data-testid="home-page"]').waitFor()
+    await page.evaluate(() => window.scrollTo({ top: 3000, behavior: 'instant' }))
+    await page.waitForFunction(() => window.scrollY > 2000)
+    assert.equal(await page.evaluate(() => document.querySelector('.site-header').getBoundingClientRect().top), 0)
+  })
+  await check('account menu follows the confirmed staff session', async page => {
+    await page.route('**/api/admin/session', route => route.fulfill({status:200,contentType:'application/json',body:JSON.stringify({user_id:'aaaaaaaa-aaaa-4aaa-aaaa-aaaaaaaaaaaa',csrf_token:'synthetic-csrf',expires_at:Math.floor(Date.now()/1000)+3600})}))
+    await page.goto(origin + '/')
+    await page.getByRole('button', { name: 'Account options' }).click()
+    await page.locator('#account-options').getByRole('link', { name: 'Dashboard' }).waitFor()
+    assert.equal(await page.locator('#account-options').getByText('Admin login').count(), 0)
+  })
   await check('slow Contact chunk shows feedback and preserves enquiry hash scrolling', async page => {
     let release
     const gate = new Promise(resolve => { release = resolve })

@@ -99,16 +99,16 @@ export default function AdminDashboard() {
       {/* Header */}
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '28px', flexWrap: 'wrap', gap: '16px' }}>
         <div>
-          <h1 style={{ fontFamily: "'Barlow Condensed', sans-serif", fontSize: '32px', fontWeight: 900, textTransform: 'uppercase', letterSpacing: '-0.5px' }}>
+          <h1 style={{ fontFamily: "'Barlow Condensed', sans-serif", fontSize: 'var(--fs-title)', fontWeight: 900, textTransform: 'uppercase', letterSpacing: '-0.5px' }}>
             Admin <span style={{ color: '#b84030' }}>Dashboard</span>
           </h1>
-          <p style={{ color: '#64748b', fontSize: '13px', marginTop: '4px' }}>Wipro Fire & Safety — Inquiry Management</p>
+          <p style={{ color: '#64748b', fontSize: 'var(--fs-sm)', marginTop: '4px' }}>Wipro Fire & Safety — Inquiry Management</p>
         </div>
         <div style={{ display: 'flex', gap: '10px' }}>
-          <button onClick={() => navigate('/admin/products')} style={{ padding: '10px 18px', background: 'rgba(191,73,55,0.15)', border: '1px solid rgba(191,73,55,0.3)', borderRadius: '10px', color: '#b84030', fontWeight: 700, fontSize: '13px', cursor: 'pointer' }}>
+          <button onClick={() => navigate('/admin/products')} style={{ padding: '10px 18px', background: 'rgba(191,73,55,0.15)', border: '1px solid rgba(191,73,55,0.3)', borderRadius: '10px', color: '#b84030', fontWeight: 700, fontSize: 'var(--fs-sm)', cursor: 'pointer' }}>
             Products
           </button>
-          <button onClick={logout} style={{ padding: '10px 18px', background: 'rgba(239,68,68,0.15)', border: '1px solid rgba(239,68,68,0.3)', borderRadius: '10px', color: '#62584f', fontWeight: 700, fontSize: '13px', cursor: 'pointer' }}>
+          <button onClick={logout} style={{ padding: '10px 18px', background: 'rgba(239,68,68,0.15)', border: '1px solid rgba(239,68,68,0.3)', borderRadius: '10px', color: '#62584f', fontWeight: 700, fontSize: 'var(--fs-sm)', cursor: 'pointer' }}>
             Logout
           </button>
         </div>
@@ -128,8 +128,8 @@ export default function AdminDashboard() {
           return (
             <div key={i} style={{ background: s.bg, border: `1px solid ${s.border}`, borderRadius: '14px', padding: '20px', display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
               <div>
-                <div style={{ fontSize: '36px', fontWeight: 900, color: s.color, fontFamily: "'Barlow Condensed', sans-serif", lineHeight: 1 }}>{s.value}</div>
-                <div style={{ color: '#64748b', fontSize: '12px', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.5px', marginTop: '6px' }}>{s.label}</div>
+                <div style={{ fontSize: 'var(--fs-title)', fontWeight: 900, color: s.color, fontFamily: "'Barlow Condensed', sans-serif", lineHeight: 1 }}>{s.value}</div>
+                <div style={{ color: '#64748b', fontSize: 'var(--fs-xs)', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.5px', marginTop: '6px' }}>{s.label}</div>
               </div>
               <div style={{ width: '40px', height: '40px', borderRadius: '10px', background: `${s.color}20`, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                 <Icon size={20} color={s.color} />
@@ -146,14 +146,14 @@ export default function AdminDashboard() {
         <div style={{ background: '#f5ecdf', border: '1px solid #f5ecdf', borderRadius: '16px', padding: '24px' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '24px' }}>
             <BarChart3 size={18} color="#bf4937" />
-            <h3 style={{ color: '#302820', fontWeight: 800, fontSize: '16px', textTransform: 'uppercase' }}>Monthly Inquiries</h3>
+            <h3 style={{ color: '#302820', fontWeight: 800, fontSize: 'var(--fs-base)', textTransform: 'uppercase' }}>Monthly Inquiries</h3>
           </div>
           <div style={{ display: 'flex', alignItems: 'flex-end', gap: '12px', height: '140px' }}>
             {monthlyData.map((m, i) => (
               <div key={i} style={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '8px', height: '100%', justifyContent: 'flex-end' }}>
-                <span style={{ color: '#b84030', fontSize: '12px', fontWeight: 700 }}>{m.count > 0 ? m.count : ''}</span>
+                <span style={{ color: '#b84030', fontSize: 'var(--fs-xs)', fontWeight: 700 }}>{m.count > 0 ? m.count : ''}</span>
                 <div style={{ width: '100%', borderRadius: '6px 6px 0 0', background: `linear-gradient(180deg, #bf4937, #bf4937)`, height: `${Math.max((m.count / maxCount) * 110, m.count > 0 ? 8 : 2)}px`, opacity: m.count > 0 ? 1 : 0.2, transition: 'height 0.5s ease' }} />
-                <span style={{ color: '#64748b', fontSize: '11px', fontWeight: 600 }}>{m.label}</span>
+                <span style={{ color: '#64748b', fontSize: 'var(--fs-xs)', fontWeight: 600 }}>{m.label}</span>
               </div>
             ))}
           </div>
@@ -163,14 +163,14 @@ export default function AdminDashboard() {
         <div style={{ background: '#f5ecdf', border: '1px solid #f5ecdf', borderRadius: '16px', padding: '24px' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '20px' }}>
             <Activity size={18} color="#bf4937" />
-            <h3 style={{ color: '#302820', fontWeight: 800, fontSize: '16px', textTransform: 'uppercase' }}>Services</h3>
+            <h3 style={{ color: '#302820', fontWeight: 800, fontSize: 'var(--fs-base)', textTransform: 'uppercase' }}>Services</h3>
           </div>
           <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
             {serviceBreakdown.map((s, i) => (
               <div key={i}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '4px' }}>
-                  <span style={{ color: '#62584f', fontSize: '12px', fontWeight: 600 }}>{s.label}</span>
-                  <span style={{ color: s.color, fontSize: '12px', fontWeight: 700 }}>{s.count}</span>
+                  <span style={{ color: '#62584f', fontSize: 'var(--fs-xs)', fontWeight: 600 }}>{s.label}</span>
+                  <span style={{ color: s.color, fontSize: 'var(--fs-xs)', fontWeight: 700 }}>{s.count}</span>
                 </div>
                 <div style={{ height: '6px', background: '#f5ecdf', borderRadius: '999px', overflow: 'hidden' }}>
                   <div style={{ height: '100%', width: `${total > 0 ? (s.count / total) * 100 : 0}%`, background: s.color, borderRadius: '999px', transition: 'width 0.5s ease' }} />
@@ -181,8 +181,8 @@ export default function AdminDashboard() {
 
           {/* Follow-up coverage */}
           <div style={{ marginTop: '20px', padding: '12px', background: 'rgba(34,197,94,0.08)', border: '1px solid rgba(34,197,94,0.2)', borderRadius: '10px' }}>
-            <div style={{ color: '#64748b', fontSize: '11px', textTransform: 'uppercase', letterSpacing: '1px', marginBottom: '4px' }}>Enquiries contacted</div>
-            <div style={{ color: '#356345', fontSize: '24px', fontWeight: 900, fontFamily: "'Barlow Condensed', sans-serif" }}>
+            <div style={{ color: '#64748b', fontSize: 'var(--fs-xs)', textTransform: 'uppercase', letterSpacing: '1px', marginBottom: '4px' }}>Enquiries contacted</div>
+            <div style={{ color: '#356345', fontSize: 'var(--fs-title)', fontWeight: 900, fontFamily: "'Barlow Condensed', sans-serif" }}>
               {total > 0 ? Math.round((contacted / total) * 100) : 0}%
             </div>
           </div>
@@ -195,16 +195,16 @@ export default function AdminDashboard() {
         <div style={{ padding: '20px 24px', borderBottom: '1px solid #f5ecdf', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
             <Package size={18} color="#bf4937" />
-            <h3 style={{ color: '#302820', fontWeight: 800, fontSize: '16px', textTransform: 'uppercase' }}>Customer Inquiries</h3>
+            <h3 style={{ color: '#302820', fontWeight: 800, fontSize: 'var(--fs-base)', textTransform: 'uppercase' }}>Customer Inquiries</h3>
           </div>
-          <span style={{ color: '#64748b', fontSize: '13px' }}>{total} total</span>
+          <span style={{ color: '#64748b', fontSize: 'var(--fs-sm)' }}>{total} total</span>
         </div>
         <div style={{ overflowX: 'auto' }}>
           <table style={{ width: '100%', borderCollapse: 'collapse' }}>
             <thead>
               <tr style={{ borderBottom: '1px solid #f5ecdf' }}>
                 {['Date', 'Name', 'Phone', 'Email', 'Message', 'Status'].map(h => (
-                  <th key={h} style={{ padding: '12px 20px', color: '#64748b', fontSize: '11px', textTransform: 'uppercase', letterSpacing: '0.8px', textAlign: 'left', fontWeight: 700 }}>{h}</th>
+                  <th key={h} style={{ padding: '12px 20px', color: '#64748b', fontSize: 'var(--fs-xs)', textTransform: 'uppercase', letterSpacing: '0.8px', textAlign: 'left', fontWeight: 700 }}>{h}</th>
                 ))}
               </tr>
             </thead>
@@ -217,16 +217,16 @@ export default function AdminDashboard() {
                 <tr><td colSpan={6} style={{ padding: '40px', textAlign: 'center', color: '#64748b' }}>No enquiries received yet.</td></tr>
               ) : data.map(i => (
                 <tr key={i.id} style={{ borderBottom: '1px solid #f5ecdf', background: i.status === 'contacted' ? 'rgba(34,197,94,0.03)' : 'transparent' }} onMouseEnter={e => e.currentTarget.style.background = 'rgba(160,135,111,0.02)'} onMouseLeave={e => e.currentTarget.style.background = i.status === 'contacted' ? 'rgba(34,197,94,0.03)' : 'transparent'}>
-                  <td style={{ padding: '14px 20px', color: '#64748b', fontSize: '13px', whiteSpace: 'nowrap' }}>{new Date(i.created_at).toLocaleDateString('en-IN')}</td>
-                  <td style={{ padding: '14px 20px', color: '#302820', fontSize: '14px', fontWeight: 600 }}>{i.name}</td>
-                  <td style={{ padding: '14px 20px', color: '#62584f', fontSize: '13px' }}>{i.phone}</td>
-                  <td style={{ padding: '14px 20px', color: '#62584f', fontSize: '13px' }}>{i.email}</td>
-                  <td style={{ padding: '14px 20px', color: '#64748b', fontSize: '13px', minWidth: '200px', maxWidth: '340px', whiteSpace: 'pre-wrap', overflowWrap: 'anywhere' }}>{i.message}</td>
+                  <td style={{ padding: '14px 20px', color: '#64748b', fontSize: 'var(--fs-sm)', whiteSpace: 'nowrap' }}>{new Date(i.created_at).toLocaleDateString('en-IN')}</td>
+                  <td style={{ padding: '14px 20px', color: '#302820', fontSize: 'var(--fs-sm)', fontWeight: 600 }}>{i.name}</td>
+                  <td style={{ padding: '14px 20px', color: '#62584f', fontSize: 'var(--fs-sm)' }}>{i.phone}</td>
+                  <td style={{ padding: '14px 20px', color: '#62584f', fontSize: 'var(--fs-sm)' }}>{i.email}</td>
+                  <td style={{ padding: '14px 20px', color: '#64748b', fontSize: 'var(--fs-sm)', minWidth: '200px', maxWidth: '340px', whiteSpace: 'pre-wrap', overflowWrap: 'anywhere' }}>{i.message}</td>
                   <td style={{ padding: '14px 20px' }}>
                     {i.status === 'contacted' ? (
-                      <span style={{ padding: '4px 12px', borderRadius: '20px', background: 'rgba(34,197,94,0.15)', color: '#356345', fontSize: '12px', fontWeight: 700 }}>✓ Contacted</span>
+                      <span style={{ padding: '4px 12px', borderRadius: '20px', background: 'rgba(34,197,94,0.15)', color: '#356345', fontSize: 'var(--fs-xs)', fontWeight: 700 }}>✓ Contacted</span>
                     ) : (
-                      <button disabled={updating !== null} onClick={() => updateStatus(i.id, 'contacted')} style={{ padding: '6px 12px', borderRadius: '8px', border: 'none', background: '#bf4937', color: '#302820', fontSize: '12px', fontWeight: 700, cursor: 'pointer' }}>
+                      <button disabled={updating !== null} onClick={() => updateStatus(i.id, 'contacted')} style={{ padding: '6px 12px', borderRadius: '8px', border: 'none', background: '#bf4937', color: '#fff', fontSize: 'var(--fs-xs)', fontWeight: 700, cursor: 'pointer' }}>
                         {updating === i.id ? 'Saving…' : 'Mark Contacted'}
                       </button>
                     )}

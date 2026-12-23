@@ -65,7 +65,7 @@ app.post('/api/chat', (req, res) => {
       "Yes, we are ISO certified and approved by the Fire Department. We are also listed on JustDial."
   } else if (q.includes('contact') || q.includes('phone') || q.includes('number')) {
     reply =
-      "You can contact us at +91 8019918288 or email us at jashwanthsai268@gmail.com."
+      "You can contact us at +91 9440363701 or email us at wiprofiresafety@gmail.com."
   } else if (q.includes('year') || q.includes('since') || q.includes('founded')) {
     reply =
       "Wipro Fire & Safety has been serving customers since 2007."

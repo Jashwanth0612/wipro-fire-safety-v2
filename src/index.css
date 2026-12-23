@@ -6,7 +6,21 @@
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
 
-html, body, #root { height: 100%; }
+html, body { height: 100%; }
+/* A fixed height here ended the sticky header after one screen of scrolling. */
+#root { min-height: 100%; }
+
+/* One text scale for the whole site. Nothing is smaller than 12px. */
+:root {
+  --fs-xs: 12px;
+  --fs-sm: 14px;
+  --fs-base: 16px;
+  --fs-lg: 18px;
+  --fs-xl: 20px;
+  --fs-title: clamp(24px, 2.4vw, 28px);
+  --fs-h2: clamp(36px, 5vw, 56px);
+  --fs-h1: clamp(40px, 7vw, 80px);
+}
 
 body {
   background-color: #fff9f0;
@@ -16,6 +30,7 @@ body {
 
 h1, h2, h3, h4 {
   font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 900;
 }
 
 ::-webkit-scrollbar { width: 6px; }

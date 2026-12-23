@@ -3,6 +3,7 @@ import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom'
 import { Flame, Menu, X, Phone, MessageCircle, ClipboardList, UserRound, LogOut, LayoutDashboard, Package } from 'lucide-react'
 import AIChat from './AIChat'
 import { useQuote } from '../context/QuoteContext'
+import { useAdminSession } from './AdminSession'
 
 // Original tips are retained. Reduced-motion visitors see a stable first tip.
 const SAFETY_TIPS = [
@@ -24,7 +25,9 @@ export default function Navbar() {
   const { items } = useQuote()
   const accountRef = useRef(null)
   const menuButtonRef = useRef(null)
-  const isLoggedIn = !!localStorage.getItem('admin_token')
+  const { state, logout: endSession } = useAdminSession()
+  const isLoggedIn = state === 'ready'
+  const [logoutError,setLogoutError] = useState('')
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
     const timer = setInterval(() => setTipIndex(index => (index + 1) % SAFETY_TIPS.length), 8000)
@@ -42,7 +45,11 @@ export default function Navbar() {
     document.addEventListener('keydown',onKey); document.addEventListener('pointerdown',onPointer)
     return () => { document.removeEventListener('keydown',onKey); document.removeEventListener('pointerdown',onPointer) }
   }, [menuOpen])
-  const logout = () => { localStorage.removeItem('admin_token'); setAccountOpen(false); navigate('/') }
+  const logout = async () => {
+    setLogoutError('')
+    try { await endSession(); setAccountOpen(false); navigate('/') }
+    catch { setLogoutError('We could not log you out. Please try again.') }
+  }
   return <>
     <header className="site-header">
       <div className="utility-bar"><div className="container utility-inner"><span className="tip-label"><Flame size={14} /> SAFETY TIP</span><span className="safety-tip">{SAFETY_TIPS[tipIndex]}</span><span className="utility-location">Kurnool · Serving South India</span></div></div>
@@ -52,12 +59,12 @@ export default function Navbar() {
         <div className="nav-actions">
           <button className="icon-button" aria-label="Open safety assistant" title="Safety assistant" onClick={() => setChatOpen(true)}><MessageCircle size={20} /></button>
           <Link className="icon-button quote-link" to="/contact#inquiry" aria-label={`Your quote, ${items.length} products`} title="Your quote"><ClipboardList size={21} />{items.length > 0 && <span className="quote-count">{items.length}</span>}</Link>
-          <a className="nav-call" href="tel:+918019918288"><Phone size={16} /><span>Call now</span></a>
-          <div ref={accountRef} className="account-wrap"><button className="icon-button account-trigger" aria-label="Account options" aria-expanded={accountOpen} aria-controls="account-options" onClick={() => setAccountOpen(!accountOpen)}><UserRound size={20} /></button>{accountOpen && <div id="account-options" className="account-menu">{isLoggedIn ? <><Link to="/admin/dashboard"><LayoutDashboard size={16} />Dashboard</Link><Link to="/admin/products"><Package size={16} />Products</Link><button onClick={logout}><LogOut size={16} />Log out</button></> : <Link to="/admin/login"><UserRound size={16} />Admin login</Link>}</div>}</div>
+          <a className="nav-call" href="tel:+919440363701"><Phone size={16} /><span>Call now</span></a>
+          <div ref={accountRef} className="account-wrap"><button className="icon-button account-trigger" aria-label="Account options" aria-expanded={accountOpen} aria-controls="account-options" onClick={() => setAccountOpen(!accountOpen)}><UserRound size={20} /></button>{accountOpen && <div id="account-options" className="account-menu">{isLoggedIn ? <><Link to="/admin/dashboard"><LayoutDashboard size={16} />Dashboard</Link><Link to="/admin/products"><Package size={16} />Products</Link><button onClick={logout}><LogOut size={16} />Log out</button>{logoutError && <p role="alert">{logoutError}</p>}</> : <Link to="/admin/login"><UserRound size={16} />Admin login</Link>}</div>}</div>
           <button ref={menuButtonRef} className="icon-button menu-toggle" aria-label={menuOpen ? 'Close navigation' : 'Open navigation'} aria-expanded={menuOpen} aria-controls="mobile-navigation" onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X size={23} /> : <Menu size={23} />}</button>
         </div>
       </div>
-      {menuOpen && <nav className="mobile-nav container" id="mobile-navigation" aria-label="Mobile navigation">{links.map(([to,label]) => <NavLink end={to === '/'} key={to} to={to} onClick={() => setMenuOpen(false)}>{label}</NavLink>)}<NavLink to="/admin/login">Admin login</NavLink><a href="tel:+918019918288"><Phone size={16} /> Call +91 80199 18288</a></nav>}
+      {menuOpen && <nav className="mobile-nav container" id="mobile-navigation" aria-label="Mobile navigation">{links.map(([to,label]) => <NavLink end={to === '/'} key={to} to={to} onClick={() => setMenuOpen(false)}>{label}</NavLink>)}{isLoggedIn ? <NavLink to="/admin/dashboard" onClick={() => setMenuOpen(false)}>Staff dashboard</NavLink> : <NavLink to="/admin/login" onClick={() => setMenuOpen(false)}>Admin login</NavLink>}<a href="tel:+919440363701"><Phone size={16} /> Call +91 94403 63701</a></nav>}
     </header>
     <AIChat open={chatOpen} onClose={() => setChatOpen(false)} />
   </>
