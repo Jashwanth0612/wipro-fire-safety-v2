@@ -34,3 +34,8 @@ test('every place that states the office address uses the official one', () => {
     assert.equal(text.split('Priya Homes').length, text.split(address).length, `${file} has another version of the address`)
   }
 })
+
+test('the contact page and search data show the same confirmed office hours', () => {
+  assert.ok(readFileSync('src/pages/Contact.jsx', 'utf8').includes('Mon–Sat: 10 AM–6:30 PM'))
+  assert.ok(readFileSync('index.html', 'utf8').includes('"openingHours": "Mo-Sa 10:00-18:30"'))
+})
